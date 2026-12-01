@@ -25,8 +25,22 @@ const DetailedExperience: React.FC<DetailedExperienceProps> = ({ onBack }) => {
     "viventium": {
         "title": "Implementation & Data Readiness",
         "text": "I connect contract handoff with client implementation by organizing documentation, validating payroll data, and coordinating the details teams need for a smooth transition."
+    },
+    "paylocity": {
+        "title": "Client Support & Relationships",
+        "text": "I served as the go-to contact for a high-volume account base, troubleshooting payroll, benefits, and deductions and turning complex issues into clear, timely resolutions."
+    },
+    "truesource": {
+        "title": "Dispatch & Field Coordination",
+        "text": "I coordinated field technicians across national enterprise accounts, balancing urgent requests against availability to keep service on schedule and within SLA."
     }
 };
+
+  // Fallback so a role without a roleImpact entry never crashes the page
+  const defaultImpact = {
+    title: "Ops Enabler",
+    text: "I help teams stay organized and on schedule by building clear processes and tools that remove bottlenecks and improve accuracy."
+  };
 
   const experiences = [
 {
@@ -386,9 +400,9 @@ const DetailedExperience: React.FC<DetailedExperienceProps> = ({ onBack }) => {
                     </div>
 
                     <div className="p-6 rounded-xl border border-primary/20 bg-primary/5">
-                      <h4 className="text-primary text-[10px] font-bold uppercase tracking-widest mb-2">{roleImpact[exp.id].title}</h4>
+                      <h4 className="text-primary text-[10px] font-bold uppercase tracking-widest mb-2">{(roleImpact[exp.id] ?? defaultImpact).title}</h4>
                       <p className="text-white text-xs font-light leading-relaxed">
-                        {roleImpact[exp.id].text}
+                        {(roleImpact[exp.id] ?? defaultImpact).text}
                       </p>
                     </div>
                   </aside>
